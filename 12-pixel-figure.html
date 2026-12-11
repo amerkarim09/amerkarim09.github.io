@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixelated Figure Animation | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif}
+canvas{width:256px;height:256px;image-rendering:pixelated}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#c9c9c9}
+</style></head>
+<body>
+<canvas id="fig" width="32" height="32"></canvas>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var cv=document.getElementById('fig'),g=cv.getContext('2d');
+function px(x,y){if(x>=0&&x<32&&y>=0&&y<32)g.fillRect(x,y,1,1);}
+function rect(x,y,w,h){for(var i=0;i<w;i++)for(var j=0;j<h;j++)px(x+i,y+j);}
+var FRAMES=[
+ {lf:0,rf:0,la:0,ra:0,lift:0},
+ {lf:2,rf:-2,la:-2,ra:2,lift:0},
+ {lf:3,rf:-3,la:-3,ra:3,lift:1},
+ {lf:2,rf:-2,la:-2,ra:2,lift:0},
+ {lf:0,rf:0,la:0,ra:0,lift:0},
+ {lf:-2,rf:2,la:2,ra:-2,lift:0},
+ {lf:-3,rf:3,la:3,ra:-3,lift:1}
+];
+function drawFigure(f){
+  g.clearRect(0,0,32,32);
+  g.fillStyle='#111111';
+  var o=FRAMES[f];
+  // head
+  rect(14,1,5,5);
+  // neck
+  rect(16,6,1,1);
+  // torso, narrow and tall so the limbs read separately
+  rect(15,7,4,10);
+  // shoulders
+  rect(13,7,2,1); rect(19,7,2,1);
+  // arms swing forward and back, clear of the torso
+  rect(12,8+o.la,1,6);
+  rect(20,8+o.ra,1,6);
+  // hands
+  rect(12,14+o.la,1,1);
+  rect(20,14+o.ra,1,1);
+  // hips
+  rect(15,17,4,1);
+  // legs with a clear gap between them
+  rect(15+o.lf,18,1,7);
+  rect(18+o.rf,18,1,7);
+  // feet
+  rect(14+o.lf,24-o.lift,3,1);
+  rect(17+o.rf,24,3,1);
+}
+var i=0;
+setInterval(function(){drawFigure(i);i=(i+1)%FRAMES.length;},160);
+drawFigure(0);
+</script>
+</body></html>
